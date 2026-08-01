@@ -1,0 +1,20 @@
+{
+  "brands": [
+    {
+      "id": 1,
+      "name": "Brand A",
+      "domain": "https://example.com",
+      "integrations": [
+        { "name": "Google Analytics", "status": "not connected" }
+      ],
+      "audits": [],
+      "templates": [
+        {
+          "name": "SEO Blog Template",
+          "useCase": "Blog",
+          "voice": "Confident, practical, modern"
+        }
+      ]
+    }
+  ]
+}

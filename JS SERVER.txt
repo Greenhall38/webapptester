@@ -1,0 +1,56 @@
+const express = require('express');
+const path = require('path');
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+let data = require('./data.json');
+
+// Get all brands
+app.get('/api/brands', (req, res) => {
+  res.json(data.brands);
+});
+
+// Get single brand
+app.get('/api/brands/:id', (req, res) => {
+  const brand = data.brands.find(b => b.id === Number(req.params.id));
+  if (!brand) return res.status(404).json({ error: 'Brand not found' });
+  res.json(brand);
+});
+
+// Create a new audit (mock scoring)
+app.post('/api/brands/:id/audits', (req, res) => {
+  const brand = data.brands.find(b => b.id === Number(req.params.id));
+  if (!brand) return res.status(404).json({ error: 'Brand not found' });
+
+  const { url } = req.body;
+
+  const newAudit = {
+    id: Date.now(),
+    date: new Date().toISOString().slice(0, 10),
+    url,
+    scores: {
+      documents360: 80,
+      aiVisibility: 35,
+      promptsTracking: 50,
+      integrations: 60,
+      brandSpaces: 5,
+      internalLinking: 65,
+      coverageGap: 70,
+      templatesVoices: 75,
+      cannibalization: 50
+    },
+    promptsResults: [],
+    contentIdeas: [],
+    cannibalizationClusters: []
+  };
+
+  brand.audits.push(newAudit);
+  res.json(newAudit);
+});
+
+app.listen(PORT, () => {
+  console.log(`AI Site 360 running on port ${PORT}`);
+});

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Site 360</title>
+  <style>
+    body { font-family: sans-serif; margin: 20px; background: #111; color: #eee; }
+    h1 { color: #f5c542; }
+    .card { border: 1px solid #333; padding: 15px; margin-bottom: 15px; border-radius: 6px; }
+    input, button { padding: 6px 8px; margin: 4px 0; }
+    button { background: #f5c542; border: none; cursor: pointer; }
+    pre { background: #000; padding: 10px; overflow-x: auto; }
+    .scores span { display: inline-block; margin-right: 10px; }
+  </style>
+</head>
+<body>
+  <h1>AI Site 360</h1>
+
+  <div class="card">
+    <h2>Brand Space</h2>
+    <label>Brand ID:</label>
+    <input id="brandId" value="1">
+    <button onclick="loadBrand()">Load Brand</button>
+    <div id="brandInfo"></div>
+  </div>
+
+  <div class="card">
+    <h2>Run Website Assessment</h2>
+    <input id="auditUrl" placeholder="https://example.com">
+    <button onclick="runAudit()">Run Assessment</button>
+    <div id="auditSummary"></div>
+    <pre id="auditRaw"></pre>
+  </div>
+
+  <script>
+    async function loadBrand() {
+      const id = document.getElementById('brandId').value;
+      const res = await fetch(`/api/brands/${id}`);
+      if (!res.ok) {
+        document.getElementById('brandInfo').innerText = 'Brand not found';
+        return;
+      }
+      const brand = await res.json();
+      document.getElementById('brandInfo').innerText =
+        `Brand: ${brand.name} | Domain: ${brand.domain} | Audits: ${brand.audits.length}`;
+    }
+
+    async function runAudit() {
+      const id = document.getElementById('brandId').value;
+      const url = document.getElementById('auditUrl').value;
+      if (!url) {
+        alert('Please enter a URL');
+        return;
+      }
+      const res = await fetch(`/api/brands/${id}/audits`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url })
+      });
+      const audit = await res.json();
+
+      const scores = audit.scores;
+      document.getElementById('auditSummary').innerHTML = `
+        <h3>Assessment for ${audit.url}</h3>
+        <div class="scores">
+          <span><strong>360 Documents:</strong> ${scores.documents360}</span>
+          <span><strong>AI Visibility:</strong> ${scores.aiVisibility}</span>
+          <span><strong>50 AI Prompts:</strong> ${scores.promptsTracking}</span>
+          <span><strong>Integrations:</strong> ${scores.integrations}</span>
+          <span><strong>Brand Spaces:</strong> ${scores.brandSpaces}</span>
+          <span><strong>1-click Internal Linking:</strong> ${scores.internalLinking}</span>
+          <span><strong>Coverage Gap:</strong> ${scores.coverageGap}</span>
+          <span><strong>Templates & Voices:</strong> ${scores.templatesVoices}</span>
+          <span><strong>Cannibalization:</strong> ${scores.cannibalization}</span>
+        </div>
+      `;
+      document.getElementById('auditRaw').innerText =
+        JSON.stringify(audit, null, 2);
+    }
+  </script>
+</body>
+</html>
