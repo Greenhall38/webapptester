@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse Fitness Club</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">PULSE<span>FITNESS</span></a>
+    <nav class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#timetable">Timetable</a>
+      <a href="#trainers">Trainers</a>
+      <a href="#membership">Membership</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="btn btn-accent nav-cta" data-open-modal="join-modal">Book Free Trial</button>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="eyebrow">SCORESBY · WANTIRNA · RINGWOOD</p>
+    <h1>TRAIN HARDER.<br>LIVE <span class="accent">STRONGER.</span></h1>
+    <p class="hero-sub">Three clubs, one energy. Group classes, elite trainers, and a community that pushes you further — every single day.</p>
+    <div class="hero-actions">
+      <button class="btn btn-accent btn-lg" data-open-modal="join-modal">Book a Free Trial</button>
+      <a href="#timetable" class="btn btn-outline btn-lg">View Timetable</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-inner">
+    <div class="stat">
+      <span class="stat-num" id="statMembers">—</span>
+      <span class="stat-label">Active Members</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="statClasses">—</span>
+      <span class="stat-label">Classes / Week</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="statTrainers">—</span>
+      <span class="stat-label">Expert Trainers</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num" id="statLocations">—</span>
+      <span class="stat-label">Locations</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="section" id="programs">
+  <div class="section-inner">
+    <p class="kicker">What we offer</p>
+    <h2>Programs for every goal</h2>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">🥊</div>
+        <h3>Boxing Bootcamp</h3>
+        <p>High-energy pad work and conditioning drills that build power and stamina.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🔥</div>
+        <h3>HIIT</h3>
+        <p>Short, brutal, effective. Torch calories and build fitness fast.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏋️</div>
+        <h3>Strength & Conditioning</h3>
+        <p>Barbell fundamentals and progressive programming for real results.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🧘</div>
+        <h3>Yoga & Mobility</h3>
+        <p>Recover, stretch and build the mobility that keeps you training injury-free.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🚴</div>
+        <h3>Spin</h3>
+        <p>Dark room, loud music, huge energy — ride to the rhythm.</p>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">⚡</div>
+        <h3>CrossFit WOD</h3>
+        <p>Constantly varied functional movement, scaled to every level.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMETABLE -->
+<section class="section section-alt" id="timetable">
+  <div class="section-inner">
+    <p class="kicker">Live class schedule</p>
+    <h2>Book your next session</h2>
+
+    <div class="filters">
+      <div class="filter-group" id="dayFilters">
+        <button class="chip is-active" data-day="Mon">Mon</button>
+        <button class="chip" data-day="Tue">Tue</button>
+        <button class="chip" data-day="Wed">Wed</button>
+        <button class="chip" data-day="Thu">Thu</button>
+        <button class="chip" data-day="Fri">Fri</button>
+        <button class="chip" data-day="Sat">Sat</button>
+        <button class="chip" data-day="Sun">Sun</button>
+      </div>
+      <div class="filter-group" id="categoryFilters">
+        <button class="chip chip-cat is-active" data-cat="All">All</button>
+        <button class="chip chip-cat" data-cat="HIIT">HIIT</button>
+        <button class="chip chip-cat" data-cat="Yoga">Yoga</button>
+        <button class="chip chip-cat" data-cat="Strength">Strength</button>
+        <button class="chip chip-cat" data-cat="Boxing">Boxing</button>
+        <button class="chip chip-cat" data-cat="Spin">Spin</button>
+        <button class="chip chip-cat" data-cat="CrossFit">CrossFit</button>
+      </div>
+    </div>
+
+    <div id="classList" class="class-list">
+      <p class="loading">Loading classes…</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="section" id="trainers">
+  <div class="section-inner">
+    <p class="kicker">Meet the team</p>
+    <h2>Trainers who bring it every day</h2>
+    <div id="trainerGrid" class="trainer-grid">
+      <p class="loading">Loading trainers…</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP -->
+<section class="section section-dark" id="membership">
+  <div class="section-inner">
+    <p class="kicker">Membership</p>
+    <h2>Simple plans, no lock-in contracts</h2>
+    <div id="planGrid" class="plan-grid">
+      <p class="loading">Loading plans…</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-inner section-inner-narrow">
+    <p class="kicker">Get in touch</p>
+    <h2>Questions? Send us a message</h2>
+    <form id="contactForm" class="form">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Full name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+      </div>
+      <textarea name="message" rows="4" placeholder="How can we help?" required></textarea>
+      <button type="submit" class="btn btn-accent">Send Message</button>
+      <p id="contactStatus" class="form-status"></p>
+    </form>
+    <div class="locations">
+      <div class="location"><h4>Scoresby</h4><p>Referenced layout: Training Day HC</p></div>
+      <div class="location"><h4>Wantirna</h4><p>Referenced layout: Goodlife Health Clubs</p></div>
+      <div class="location"><h4>Ringwood</h4><p>Referenced layout: Goodlife Health Clubs</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="brand brand-footer">PULSE<span>FITNESS</span></span>
+    <p>&copy; 2026 Pulse Fitness Club. Mockup webapp for demonstration purposes.</p>
+  </div>
+</footer>
+
+<!-- JOIN / BOOK MODAL -->
+<div class="modal-backdrop" id="join-modal">
+  <div class="modal">
+    <button class="modal-close" data-close-modal>&times;</button>
+    <h3 id="modalTitle">Book a Free Trial</h3>
+    <p id="modalSubtitle" class="modal-sub">Fill in your details and our team will lock in your spot.</p>
+    <form id="modalForm">
+      <input type="hidden" name="classId" id="modalClassId">
+      <input type="hidden" name="planId" id="modalPlanId">
+      <label>Full name</label>
+      <input type="text" name="name" required>
+      <label>Email</label>
+      <input type="email" name="email" required>
+      <button type="submit" class="btn btn-accent btn-block" id="modalSubmit">Confirm</button>
+      <p id="modalStatus" class="form-status"></p>
+    </form>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
